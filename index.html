@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux and pfSense CE on XGS network appliances: open-source NPU drivers | turtle2a</title>
+<meta name="description" content="Open-source drivers and installers that run Linux or pfSense CE on XGS network appliances with their NPU front ports in use: XGS 126 (Marvell Armada) and XGS 2300 (Marvell OCTEON TX).">
+<link rel="canonical" href="https://turtle2a.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linux and pfSense CE on XGS network appliances">
+<meta property="og:description" content="Open-source NPU drivers and installers for XGS appliances: Armada (XGS 126) and OCTEON TX (XGS 2300).">
+<meta property="og:url" content="https://turtle2a.github.io/">
+<meta property="og:image" content="https://turtle2a.github.io/images/xgs126-armada-linux.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Open-source NPU drivers for XGS network appliances",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareSourceCode", "name": "xgs126-armada-linux", "codeRepository": "https://github.com/turtle2a/xgs126-armada-linux", "url": "https://turtle2a.github.io/xgs126-armada-linux/", "runtimePlatform": "Linux"}},
+    {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareSourceCode", "name": "xgs-octeon-linux", "codeRepository": "https://github.com/turtle2a/xgs-octeon-linux", "url": "https://turtle2a.github.io/xgs-octeon-linux/", "runtimePlatform": "Linux"}},
+    {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareSourceCode", "name": "xgs-octeon-pfsense", "codeRepository": "https://github.com/turtle2a/xgs-octeon-pfsense", "url": "https://turtle2a.github.io/xgs-octeon-pfsense/", "runtimePlatform": "FreeBSD"}}
+  ]
+}
+</script>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}
+h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.25rem;margin:.8rem 0 .3rem}
+a{color:#0b5fd6}code{background:#f3f4f6;border-radius:4px;padding:.1rem .3rem}
+header{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+header div{flex:1;min-width:16rem}
+.head{width:22rem;max-width:100%;height:auto;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem;margin-top:1.5rem}
+.card{border:1px solid #d0d7de;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;display:block}
+.card div{padding:.2rem 1rem 1rem}
+.card ul{padding-left:1.1rem;margin:.4rem 0}
+.note{border-left:4px solid #d4a72c;background:#fff8e1;padding:.6rem 1rem;margin-top:2rem}
+footer{margin-top:2rem;color:#57606a;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<img class="head" src="images/head-linux.jpg" width="900" height="506" alt="XGS 2300 on Linux">
+<div>
+<h1>Linux and pfSense CE on XGS network appliances</h1>
+<p>Three open-source projects that run a standard operating system on XGS network appliances, with
+the front ports of the built-in network processor (NPU) in use. Each has a driver, an installer and
+its documents.</p>
+</div>
+</header>
+<main>
+<div class="cards">
+
+<section class="card">
+<img src="images/xgs126-armada-linux.jpg" width="1200" height="800" alt="XGS 126 Linux: Armada NPU driver and installer">
+<div>
+<h2>XGS 126 Linux (Armada NPU)</h2>
+<p>Linux driver (DKMS), installer and router scripts for the XGS 126 with the Marvell Armada NPU.</p>
+<ul>
+<li>LAN bridge, DHCP, NAT, WAN firewall</li>
+<li>NPU fast path: 942 Mbit/s in iperf3, host CPU idle</li>
+<li>Validated on Debian 13; alpha-1.0</li>
+</ul>
+<p><a href="https://turtle2a.github.io/xgs126-armada-linux/">Project page</a> &middot;
+<a href="https://github.com/turtle2a/xgs126-armada-linux">Source</a></p>
+</div>
+</section>
+
+<section class="card">
+<img src="images/xgs-octeon-linux.jpg" width="1200" height="800" alt="OCTEP Linux: driver and install tools for XGS appliances">
+<div>
+<h2>OCTEP Linux (OCTEON TX NPU)</h2>
+<p>Linux OCTEP driver (DKMS) and install tools for XGS appliances with the Marvell OCTEON TX NPU.</p>
+<ul>
+<li>Ten front ports, NAT, DHCP on every LAN port</li>
+<li>Fedora, Debian, Linux Mint</li>
+<li>Tested on XGS 2300; flow offload experimental</li>
+</ul>
+<p><a href="https://turtle2a.github.io/xgs-octeon-linux/">Project page</a> &middot;
+<a href="https://github.com/turtle2a/xgs-octeon-linux">Source</a></p>
+</div>
+</section>
+
+<section class="card">
+<img src="images/xgs-octeon-pfsense.jpg" width="1200" height="800" alt="OCTEP for pfSense CE: FreeBSD NPU driver and install tools">
+<div>
+<h2>OCTEP for pfSense CE</h2>
+<p>FreeBSD kernel driver (<code>xgs_octep</code>) and install tools for the OCTEON TX NPU front ports.</p>
+<ul>
+<li>Front ports as <code>octep</code> interfaces in pfSense</li>
+<li>Tested on XGS 2300 with pfSense CE 2.9.2</li>
+<li>Flow offload partial, off by default</li>
+</ul>
+<p><a href="https://turtle2a.github.io/xgs-octeon-pfsense/">Project page</a> &middot;
+<a href="https://github.com/turtle2a/xgs-octeon-pfsense">Source</a></p>
+</div>
+</section>
+
+</div>
+
+<div class="note"><strong>Disclaimer.</strong> These are independent projects for lab testing. They are
+not affiliated with, endorsed by or supported by the makers of the appliances, of the network
+processors or of pfSense. Each project is tested on one appliance only; see its documents for what
+works and what does not. Use at your own risk and do not install on hardware you cannot recover.</div>
+</main>
+<footer>
+<p>turtle2a on <a href="https://github.com/turtle2a">GitHub</a>. Test results on other appliances
+are welcome as issues on the project concerned.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turtle2a.github.io/sitemap.xml
+Sitemap: https://turtle2a.github.io/xgs126-armada-linux/sitemap.xml
+Sitemap: https://turtle2a.github.io/xgs-octeon-linux/sitemap.xml
+Sitemap: https://turtle2a.github.io/xgs-octeon-pfsense/sitemap.xml
